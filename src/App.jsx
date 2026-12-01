@@ -158,13 +158,13 @@ function App() {
   }, [currentMilestone]);
 
   // ── Boot complete handler ─────────────────────────────────────────────────
-  const handleBootComplete = () => {
+  const handleBootComplete = useCallback(() => {
     setIsBooting(false);
     if (!hasSeenBriefingToday()) {
       setBriefingData(generateBriefingData());
     }
     runProgressionChecks();
-  };
+  }, [runProgressionChecks]);
 
   // ── Persist discipline & gym ──────────────────────────────────────────────
   useEffect(() => {

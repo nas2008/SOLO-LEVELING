@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import LevelUpLogo from "./LevelUpLogo";
 import jinwooSlash from "/jinwoo-slash.jpg";
 import igrisSlash from "/igris-slash.jpg";
@@ -55,6 +55,13 @@ function playCinematicImpactSound() {
     metalGain.connect(ctx.destination);
     metalOsc.start();
     metalOsc.stop(ctx.currentTime + 0.45);
+
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    setTimeout(() => {
+      ctx.close().catch(() => {});
+    }, 800);
   } catch {
     // Ignore audio permission or context restrictions
   }
@@ -65,8 +72,22 @@ export default function SystemBootSequence({ onComplete }) {
   const [shotIndex, setShotIndex] = useState(0); // 0 = Jinwoo Slash, 1 = Igris Slash, 2 = Clash
   const [logIndex, setLogIndex] = useState(0);
   const containerRef = useRef(null);
+  const onCompleteRef = useRef(onComplete);
+  const completedRef = useRef(false);
 
   useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  const finishBoot = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    onCompleteRef.current?.();
+  }, []);
+
+  useEffect(() => {
+    let tComplete = null;
+
     // Stage 1 -> Stage 2: Rapid cinematic fight cuts
     const tStartFight = setTimeout(() => {
       setStage("VIDEO_CUTS");
@@ -103,8 +124,8 @@ export default function SystemBootSequence({ onComplete }) {
     // Stage 4 -> Stage 5: Final HUD Assemble & Dashboard entrance
     const tAssemble = setTimeout(() => {
       setStage("ASSEMBLE");
-      setTimeout(() => {
-        onComplete?.();
+      tComplete = setTimeout(() => {
+        finishBoot();
       }, 700);
     }, 5600);
 
@@ -115,9 +136,10 @@ export default function SystemBootSequence({ onComplete }) {
       clearTimeout(tImpact);
       clearTimeout(tActivation);
       clearTimeout(tAssemble);
+      if (tComplete) clearTimeout(tComplete);
       clearInterval(logTimer);
     };
-  }, [onComplete]);
+  }, [finishBoot]);
 
   return (
     <div
