@@ -1,0 +1,292 @@
+/* ==========================================
+   MILESTONE CINEMATIC MODAL
+   ========================================== */
+
+.ms-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.95);
+  animation: ms-fade-in 0.5s ease;
+}
+
+/* Tier background tints */
+.ms-tier-elite  { background: rgba(0, 0, 0, 0.97); }
+.ms-tier-major  { background: rgba(0, 0, 0, 0.95); }
+.ms-tier-minor  { background: rgba(0, 0, 0, 0.92); }
+
+/* Background effects */
+.ms-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ms-shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  animation: ms-shockwave 1.8s ease-out forwards;
+}
+
+.ms-tier-elite .ms-shockwave {
+  animation: ms-shockwave 2.4s ease-out forwards;
+  border-color: rgba(192, 132, 252, 0.5);
+}
+
+@keyframes ms-shockwave {
+  0%   { width: 10px; height: 10px; opacity: 0.8; }
+  100% { width: 140vmax; height: 140vmax; opacity: 0; }
+}
+
+.ms-particles {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.04) 0%, transparent 60%);
+}
+
+.ms-tier-elite .ms-particles {
+  background: radial-gradient(ellipse at center, rgba(192, 132, 252, 0.06) 0%, transparent 60%);
+}
+
+/* Container */
+.ms-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: min(480px, 92vw);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.94) translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.ms-container--in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.ms-logo { margin-bottom: 0.4rem; }
+
+.ms-header {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+}
+
+.ms-header--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-tag {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: rgba(0, 240, 255, 0.4);
+  font-family: "Courier New", monospace;
+  margin-bottom: 0.4rem;
+}
+
+.ms-alert {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #00f0ff;
+  margin: 0;
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.5);
+}
+
+.ms-tier-elite .ms-alert { color: #c084fc; text-shadow: 0 0 24px rgba(192, 132, 252, 0.5); }
+
+/* Emblem */
+.ms-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.6s ease 0.4s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
+}
+
+.ms-emblem--in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ms-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  animation: ms-spin 6s linear infinite;
+}
+
+.ms-ring--outer { width: 100px; height: 100px; }
+.ms-ring--inner { width: 72px; height: 72px; animation-direction: reverse; animation-duration: 4s; }
+
+.ms-tier-elite .ms-ring {
+  border-color: rgba(192, 132, 252, 0.4);
+}
+
+@keyframes ms-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.ms-level-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.ms-lv {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(0, 240, 255, 0.6);
+  font-family: "Courier New", monospace;
+}
+
+.ms-lv-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Title card */
+.ms-title-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease 0.6s, transform 0.5s ease 0.6s;
+}
+
+.ms-title-card--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-status {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: "Courier New", monospace;
+  margin-bottom: 0.3rem;
+}
+
+.ms-title {
+  font-size: clamp(1rem, 3.5vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff;
+  margin: 0 0 0.4rem;
+}
+
+.ms-desc {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 320px;
+}
+
+/* Rewards */
+.ms-rewards {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+}
+
+.ms-rewards--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-reward-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-family: "Courier New", monospace;
+}
+
+.ms-reward-gold {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #fbbf24;
+}
+
+/* Button */
+.ms-btn {
+  margin-top: 0.4rem;
+  padding: 0.75rem 1.6rem;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: #00f0ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-family: "Courier New", monospace;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.4s ease 0.6s, transform 0.4s ease 0.6s;
+  opacity: 0;
+  transform: translateY(6px);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.ms-btn--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-btn:hover { background: rgba(0, 240, 255, 0.14); }
+.ms-btn:active { transform: scale(0.98); }
+
+.ms-tier-elite .ms-btn {
+  border-color: rgba(192, 132, 252, 0.4);
+  color: #c084fc;
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+}
+
+@keyframes ms-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-overlay, .ms-container, .ms-header, .ms-emblem,
+  .ms-title-card, .ms-rewards, .ms-btn, .ms-shockwave, .ms-ring {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ms-container { padding: 1.6rem 1rem; }
+}

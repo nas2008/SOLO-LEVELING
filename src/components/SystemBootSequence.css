@@ -1,0 +1,554 @@
+/* =========================================================
+   LEVELUP SYSTEM — CINEMATIC ANIME VIDEO CLIP SEQUENCE
+   Stage 1: Dark Embers
+   Stage 2: Multi-Angle Fast Anime Battle Cuts (Jinwoo -> Igris -> Clash)
+   Stage 3: Impact Flash, Metallic Sound Ring & Camera Shake
+   Stage 4: System Awakening (HUD Scanning Grid & Terminal)
+   Stage 5: HUD Assembly & Main Dashboard Transition
+   ========================================================= */
+
+.cinematic-boot-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999999;
+  background: #000204;
+  color: #00d9ff;
+  font-family: var(--font-mono, monospace);
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-boot-container.stage-assemble {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PHASE 1: BLACK ATMOSPHERE & EMBERS
+   ========================================================= */
+.phase-black-intro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at center, #020810 0%, #000204 100%);
+  animation: blackFade 0.8s ease-out;
+}
+
+.black-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dark-ember {
+  position: absolute;
+  bottom: -20px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 8px #00d9ff;
+  opacity: 0.6;
+  animation: emberRise 1.4s infinite ease-out;
+}
+
+.black-pulse-text {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #3b5f70;
+  animation: textBreathe 0.8s infinite alternate ease-in-out;
+}
+
+/* =========================================================
+   PHASE 2 & 3: MULTI-SHOT ANIME BATTLE CUTS
+   ========================================================= */
+.phase-battle-cuts {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Individual Anime Shots */
+.anime-shot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: shotFlashIn 0.12s ease-out;
+}
+
+.shot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.2) brightness(1.05);
+}
+
+.shot-jinwoo .shot-img {
+  animation: panRightJinwoo 0.8s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.shot-igris .shot-img {
+  animation: panDownIgris 0.8s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.clash-zoom {
+  animation: clashSlamZoom 0.8s cubic-bezier(0.15, 0.85, 0.2, 1) forwards;
+}
+
+/* Cinematic Anamorphic Letterboxes */
+.shot-letterbox {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  background: #000000;
+  z-index: 4;
+}
+
+.shot-letterbox.top {
+  top: 0;
+}
+
+.shot-letterbox.bottom {
+  bottom: 0;
+}
+
+/* Laser Slash Trails */
+.slash-laser {
+  position: absolute;
+  width: 140%;
+  height: 6px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cyan-slash {
+  background: linear-gradient(90deg, transparent, #ffffff, #00f0ff, transparent);
+  box-shadow: 0 0 24px #00f0ff, 0 0 48px #00d9ff;
+  transform: rotate(-25deg);
+  animation: laserSlashMove 0.4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.red-slash {
+  background: linear-gradient(90deg, transparent, #ffffff, #ff0055, transparent);
+  box-shadow: 0 0 24px #ff0055, 0 0 48px #ff3d67;
+  transform: rotate(35deg);
+  animation: laserSlashMove 0.4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.clash-light-core {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 60px #ffffff, 0 0 120px #00f0ff, 0 0 160px #ff0055;
+  animation: clashCorePulse 0.8s ease-out forwards;
+  z-index: 6;
+}
+
+/* Cinematic HUD Tag */
+.shot-tag {
+  position: absolute;
+  top: 10vh;
+  left: 40px;
+  z-index: 6;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #00f0ff;
+  background: rgba(2, 10, 18, 0.85);
+  border-left: 2px solid #00f0ff;
+  padding: 6px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.shot-tag.red-tag {
+  color: #ff3d67;
+  border-color: #ff3d67;
+}
+
+/* Speedlines Overlay */
+.dynamic-speedlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(255, 255, 255, 0.04) 7px
+  );
+  pointer-events: none;
+  z-index: 3;
+  animation: speedlinesShift 0.15s linear infinite;
+}
+
+.battle-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 45%, rgba(0, 0, 0, 0.9) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Impact Camera Shake */
+.battle-impact-shake {
+  animation: impactCameraShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.impact-flash-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 20;
+  animation: flashFade 0.45s ease-out forwards;
+}
+
+.impact-shockwave-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid #00f0ff;
+  box-shadow: 0 0 60px #00f0ff;
+  pointer-events: none;
+  z-index: 21;
+  animation: shockwaveExpand 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.impact-sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 22;
+}
+
+.spark-ray {
+  position: absolute;
+  width: 3px;
+  height: 32px;
+  background: linear-gradient(180deg, #ffffff, #00f0ff, transparent);
+  box-shadow: 0 0 12px #00f0ff;
+  border-radius: 9999px;
+  animation: sparkDisperse 0.45s ease-out forwards;
+}
+
+/* =========================================================
+   PHASE 4: SYSTEM ACTIVATION HUD
+   ========================================================= */
+.phase-activation-hud {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at center, #061826 0%, #010408 80%);
+  animation: hudMaterialize 0.5s ease-out;
+}
+
+.hud-scan-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffaa, #00f0ff, transparent);
+  box-shadow: 0 0 15px #00ffaa;
+  animation: scanBeamLoop 2.2s ease-in-out infinite alternate;
+}
+
+.hud-awakening-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  width: 90%;
+  max-width: 480px;
+  z-index: 5;
+}
+
+.hud-hex-matrix {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hex-outer-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 217, 255, 0.6);
+  animation: rotateOuter 8s linear infinite;
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.35);
+}
+
+.hex-inner-ring {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 170, 0.7);
+  border-top-color: transparent;
+  animation: rotateInner 4s linear infinite reverse;
+}
+
+.hex-glyph {
+  font-size: 26px;
+  color: #00f0ff;
+  filter: drop-shadow(0 0 12px #00d9ff);
+  animation: glyphPulse 1.8s infinite ease-in-out;
+}
+
+.hud-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-tag {
+  font-size: 9px;
+  letter-spacing: 3.5px;
+  color: #4d7283;
+}
+
+.hud-glitch-title {
+  margin: 0;
+  font-family: var(--font-display, "Orbitron", sans-serif);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 10px;
+  color: #00f0ff;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.7);
+}
+
+.hud-status-badge {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #00ffaa;
+  text-shadow: 0 0 8px rgba(0, 255, 170, 0.6);
+}
+
+/* Diagnostic Feed */
+.hud-terminal-feed {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  background: rgba(4, 14, 24, 0.9);
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.feed-header {
+  padding: 8px 12px;
+  background: rgba(0, 217, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.feed-id {
+  color: #4d7283;
+}
+
+.feed-stream {
+  padding: 12px 14px;
+  min-height: 95px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.feed-line {
+  line-height: 1.4;
+  color: rgba(130, 168, 184, 0.7);
+}
+
+.feed-line.active {
+  color: #00ffaa;
+  font-weight: bold;
+}
+
+.feed-pointer {
+  color: #00d9ff;
+  margin-right: 4px;
+}
+
+/* Skip Action Button */
+.cinematic-skip-action {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #4d7283;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.cinematic-skip-action:hover {
+  color: #00d9ff;
+}
+
+/* Keyframes */
+@keyframes blackFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes emberRise {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-240px); opacity: 0; }
+}
+
+@keyframes textBreathe {
+  from { opacity: 0.3; }
+  to { opacity: 0.9; }
+}
+
+@keyframes shotFlashIn {
+  from { opacity: 0; filter: brightness(2); }
+  to { opacity: 1; filter: brightness(1); }
+}
+
+@keyframes panRightJinwoo {
+  0% { transform: scale(1.1) translateX(-30px); }
+  100% { transform: scale(1.18) translateX(15px); }
+}
+
+@keyframes panDownIgris {
+  0% { transform: scale(1.1) translateY(-25px); }
+  100% { transform: scale(1.22) translateY(15px); }
+}
+
+@keyframes clashSlamZoom {
+  0% { transform: scale(1.05); }
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1.28); }
+}
+
+@keyframes laserSlashMove {
+  0% { transform: translateY(-80px) rotate(-25deg); opacity: 1; }
+  100% { transform: translateY(80px) rotate(-25deg); opacity: 0; }
+}
+
+@keyframes clashCorePulse {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes speedlinesShift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(12px); }
+}
+
+@keyframes impactCameraShake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-14px, 10px); }
+  30% { transform: translate(12px, -12px); }
+  45% { transform: translate(-10px, -8px); }
+  60% { transform: translate(8px, 8px); }
+  75% { transform: translate(-5px, 5px); }
+}
+
+@keyframes flashFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes shockwaveExpand {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(4.8); opacity: 0; }
+}
+
+@keyframes sparkDisperse {
+  0% { opacity: 1; transform: rotate(var(--rot, 0deg)) translateY(0); }
+  100% { opacity: 0; transform: rotate(var(--rot, 0deg)) translateY(-200px); }
+}
+
+@keyframes hudMaterialize {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scanBeamLoop {
+  0% { top: 0%; opacity: 0.8; }
+  100% { top: 100%; opacity: 0.8; }
+}
+
+@keyframes rotateOuter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateInner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glyphPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .battle-impact-shake,
+  .shot-img,
+  .hex-outer-ring,
+  .hex-inner-ring {
+    animation: none !important;
+  }
+}

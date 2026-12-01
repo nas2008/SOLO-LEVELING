@@ -1,0 +1,202 @@
+/* =========================================================
+   CINEMATIC LEVEL-UP MODAL CELEBRATION
+   ========================================================= */
+
+.levelup-cinematic-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000000;
+  background: rgba(1, 4, 8, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: levelOverlayFade 0.3s ease-out;
+}
+
+.levelup-shockwave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 3px solid #ffb703;
+  box-shadow: 0 0 50px #ffb703, inset 0 0 40px #00d9ff;
+}
+
+.levelup-shockwave.wave-1 {
+  width: 180px;
+  height: 180px;
+  animation: levelShockwave 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.levelup-shockwave.wave-2 {
+  width: 220px;
+  height: 220px;
+  border-color: #00f0ff;
+  animation: levelShockwave 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite 0.3s;
+}
+
+@keyframes levelShockwave {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+.levelup-cinematic-card {
+  position: relative;
+  z-index: 1000001;
+  width: 90%;
+  max-width: 520px;
+  padding: 40px 32px;
+  border-radius: var(--radius-lg, 16px);
+  border: 1px solid rgba(255, 183, 3, 0.6);
+  background: linear-gradient(180deg, rgba(14, 28, 44, 0.98) 0%, rgba(4, 12, 22, 0.99) 100%);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(255, 183, 3, 0.25),
+    inset 0 1px 0 rgba(255, 183, 3, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  animation: levelCardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.levelup-code-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #ffb703;
+}
+
+.levelup-hex-badge {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md, 12px);
+  border: 2px solid #ffb703;
+  background: rgba(255, 183, 3, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(255, 183, 3, 0.4), inset 0 0 15px rgba(255, 183, 3, 0.2);
+}
+
+.levelup-badge-sub {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ffb703;
+}
+
+.levelup-badge-level {
+  font-family: var(--font-display, "Orbitron", sans-serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(255, 183, 3, 0.8);
+}
+
+.levelup-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.levelup-alert-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffb703;
+}
+
+.levelup-hero-title {
+  margin: 0;
+  font-family: var(--font-display, "Orbitron", sans-serif);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: #00f0ff;
+  text-shadow: 0 0 24px rgba(0, 217, 255, 0.7);
+}
+
+.levelup-subtitle {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #82a8b8;
+  letter-spacing: 1px;
+}
+
+.levelup-perks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.perk-card {
+  padding: 12px;
+  border-radius: var(--radius-sm, 8px);
+  background: rgba(0, 217, 255, 0.05);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perk-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  color: #4d7283;
+}
+
+.perk-value {
+  font-family: var(--font-subdisplay, "Rajdhani", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #00f0ff;
+}
+
+.levelup-accept-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid #ffb703;
+  background: rgba(255, 183, 3, 0.18);
+  color: #ffb703;
+  font-family: var(--font-subdisplay, "Rajdhani", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 183, 3, 0.35);
+  transition: all var(--transition-fast, 180ms ease);
+}
+
+.levelup-accept-btn:hover {
+  background: rgba(255, 183, 3, 0.35);
+  box-shadow: 0 0 35px rgba(255, 183, 3, 0.6);
+  transform: translateY(-2px);
+}
+
+@keyframes levelOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes levelCardPop {
+  0% { transform: scale(0.85) translateY(30px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .levelup-shockwave {
+    animation: none !important;
+  }
+}

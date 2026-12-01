@@ -1,0 +1,186 @@
+/* =========================================================
+   CINEMATIC PAGE ENTRANCE & NAVIGATION TRANSITIONS
+   Unique choreography per system module / route
+   ========================================================= */
+
+.page-transition-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+  overflow-x: hidden;
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+/* Passing Scanline effect on module load */
+.page-hud-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff, #00ffaa, transparent);
+  box-shadow: 0 0 10px #00f0ff;
+  pointer-events: none;
+  z-index: 99;
+  animation: scanlineSweep 0.5s ease-out forwards;
+}
+
+@keyframes scanlineSweep {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(120px); opacity: 0; }
+}
+
+/* Unified Smooth Page Entrance across all routes */
+.anim-page-unified {
+  animation: unifiedPageEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes unifiedPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. DAILY — Quest interface materializes with sequential card reveal */
+.anim-page-daily {
+  animation-name: dailyMaterialize;
+}
+
+@keyframes dailyMaterialize {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. ACHIEVEMENTS — Staggered milestone unlock reveal */
+.anim-page-achievements {
+  animation-name: achievementsUnlock;
+}
+
+@keyframes achievementsUnlock {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: brightness(1.5) contrast(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) contrast(1);
+  }
+}
+
+/* 4. PROFILE — Progressive scanner reveal */
+.anim-page-profile {
+  animation-name: profileScan;
+}
+
+@keyframes profileScan {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 5. SECRET — Mysterious interference glitch & fade */
+.anim-page-secret {
+  animation-name: secretInterference;
+}
+
+@keyframes secretInterference {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+    filter: hue-rotate(90deg) contrast(1.5);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: none;
+  }
+}
+
+/* 6. URGENT — High priority warning pulse */
+.anim-page-urgent {
+  animation-name: urgentAlert;
+}
+
+@keyframes urgentAlert {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+    box-shadow: inset 0 0 40px rgba(255, 42, 85, 0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 7. STORE — Smooth item display */
+.anim-page-store {
+  animation-name: storeReveal;
+}
+
+@keyframes storeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Default Dashboard */
+.anim-page-dashboard {
+  animation-name: dashboardEnter;
+}
+
+@keyframes dashboardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-container {
+    animation: simpleFade 0.15s ease-out !important;
+  }
+  .page-hud-scanline {
+    display: none !important;
+  }
+}
+
+@keyframes simpleFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

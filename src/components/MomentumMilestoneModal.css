@@ -1,0 +1,195 @@
+/* ==========================================
+   MOMENTUM MILESTONE MODAL
+   ========================================== */
+
+.mmm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10004;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.93);
+  animation: mmm-fade 0.4s ease;
+}
+
+.mmm-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mmm-shockwave {
+  position: absolute;
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: mmm-shockwave 1.8s ease-out forwards;
+}
+
+@keyframes mmm-shockwave {
+  0%   { width: 10px; height: 10px; opacity: 0.7; }
+  100% { width: 130vmax; height: 130vmax; opacity: 0; }
+}
+
+.mmm-panel {
+  position: relative;
+  width: min(440px, 90vw);
+  background: rgba(3, 0, 10, 0.98);
+  border: 1px solid;
+  padding: 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.mmm-panel--in { opacity: 1; transform: scale(1) translateY(0); }
+
+.mmm-corner {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-style: solid;
+}
+.mmm-corner--tl { top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+.mmm-corner--br { bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+
+.mmm-header { margin-bottom: 1rem; }
+
+.mmm-tag {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  font-family: "Courier New", monospace;
+  margin-bottom: 0.5rem;
+}
+
+.mmm-title {
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  margin: 0;
+  font-family: "Courier New", monospace;
+  text-shadow: 0 0 24px currentColor;
+}
+
+/* Emblem */
+.mmm-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px; height: 90px;
+  border: 1px solid;
+  border-radius: 50%;
+  margin: 1rem 0;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.6s ease 0.3s, transform 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s;
+}
+.mmm-emblem--in { opacity: 1; transform: scale(1); }
+
+.mmm-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: mmm-spin 5s linear infinite;
+}
+@keyframes mmm-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.mmm-emblem-inner {
+  display: flex; flex-direction: column; align-items: center; line-height:1;
+}
+
+.mmm-streak-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.mmm-streak-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.4);
+  font-family: "Courier New", monospace;
+  margin-top: 2px;
+}
+
+.mmm-desc-block {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease 0.4s, transform 0.4s ease 0.4s;
+  margin-bottom: 0.8rem;
+}
+.mmm-desc-block--in { opacity: 1; transform: translateY(0); }
+
+.mmm-desc {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mmm-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease 0.5s, transform 0.4s ease 0.5s;
+}
+.mmm-rewards--in { opacity: 1; transform: translateY(0); }
+
+.mmm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-family: "Courier New", monospace;
+}
+.mmm-pill--gold { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.4); color: #f59e0b; }
+.mmm-pill--xp   { background: rgba(53,223,255,0.08); border: 1px solid rgba(53,223,255,0.35); color: #35dfff; }
+
+.mmm-btn {
+  padding: 0.7rem 1.4rem;
+  background: transparent;
+  border: 1px solid;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-family: "Courier New", monospace;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: background 0.2s, opacity 0.4s ease 0.6s, transform 0.4s ease 0.6s;
+}
+.mmm-btn--in { opacity: 1; transform: translateY(0); }
+.mmm-btn:hover { background: rgba(255,255,255,0.05); }
+.mmm-btn:active { transform: scale(0.98); }
+
+@keyframes mmm-fade { from{opacity:0} to{opacity:1} }
+
+@media (prefers-reduced-motion: reduce) {
+  .mmm-overlay, .mmm-panel, .mmm-emblem, .mmm-desc-block,
+  .mmm-rewards, .mmm-btn, .mmm-shockwave, .mmm-ring {
+    animation: none; transition: none; opacity: 1; transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mmm-panel { padding: 1.5rem 1rem; }
+}

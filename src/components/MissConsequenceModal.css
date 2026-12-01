@@ -1,0 +1,245 @@
+/* ==========================================
+   MISS CONSEQUENCE MODAL
+   ========================================== */
+
+.mcm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  animation: mcm-fade 0.4s ease;
+}
+
+.mcm-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(244, 63, 94, 0.012) 2px,
+    rgba(244, 63, 94, 0.012) 4px
+  );
+  pointer-events: none;
+}
+
+.mcm-panel {
+  position: relative;
+  width: min(480px, 92vw);
+  background: rgba(4, 0, 10, 0.98);
+  border: 1px solid;
+  padding: 1.8rem 1.6rem;
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mcm-panel--in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Corner decorations */
+.mcm-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-style: solid;
+}
+.mcm-corner--tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.mcm-corner--br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* Header */
+.mcm-header { margin-bottom: 1rem; }
+
+.mcm-tag {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  font-family: "Courier New", monospace;
+  margin-bottom: 0.4rem;
+}
+
+.mcm-title {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  margin: 0 0 0.6rem;
+  font-family: "Courier New", monospace;
+  animation: mcm-flicker 2.5s infinite;
+}
+
+@keyframes mcm-flicker {
+  0%, 94%, 100% { opacity: 1; }
+  96% { opacity: 0.6; }
+  98% { opacity: 1; }
+}
+
+.mcm-miss-count {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  font-family: "Courier New", monospace;
+}
+
+.mcm-divider {
+  height: 1px;
+  margin: 0.9rem 0;
+  opacity: 0.4;
+}
+
+/* Core status */
+.mcm-core-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.8rem 0;
+}
+
+.mcm-core-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.4);
+  font-family: "Courier New", monospace;
+  flex-shrink: 0;
+}
+
+.mcm-core-pulse {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mcm-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid;
+  opacity: 0.4;
+  animation: mcm-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes mcm-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 0.1; }
+}
+
+.mcm-core-icon {
+  font-size: 1.3rem;
+}
+
+.mcm-core-status-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+}
+
+/* Message */
+.mcm-message {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  margin: 0 0 0.8rem;
+}
+
+/* Recovery info */
+.mcm-recovery-info {
+  background: rgba(53,223,255,0.04);
+  border: 1px solid rgba(53,223,255,0.15);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.mcm-recovery-tag {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: #35dfff;
+  font-family: "Courier New", monospace;
+  margin-bottom: 0.4rem;
+}
+
+.mcm-recovery-desc {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.45);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Actions */
+.mcm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.mcm-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border: none;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.mcm-btn:active { transform: scale(0.98); }
+
+.mcm-btn--recover {
+  background: rgba(53,223,255,0.08);
+  border: 1px solid rgba(53,223,255,0.45);
+  color: #35dfff;
+}
+.mcm-btn--recover:hover { background: rgba(53,223,255,0.13); }
+
+.mcm-btn--accept {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.35);
+}
+.mcm-btn--accept:hover { color: rgba(255,255,255,0.55); }
+
+.mcm-footer-note {
+  margin-top: 0.9rem;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.2);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+@keyframes mcm-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcm-overlay, .mcm-panel, .mcm-title, .mcm-pulse-ring {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mcm-panel { padding: 1.4rem 1rem; }
+}

@@ -1,0 +1,197 @@
+/* ==========================================================
+   LEVELUP PROFESSIONAL LOGO SYSTEM
+   ========================================================== */
+
+.levelup-logo-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  font-family: "Rajdhani", "Segoe UI", -apple-system, sans-serif;
+  user-select: none;
+  height: var(--logo-height, 48px);
+  max-height: 100%;
+  box-sizing: border-box;
+}
+
+/* SVG Symbol sizing */
+.levelup-symbol-svg {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.35));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.levelup-logo-root.has-glow .levelup-symbol-svg {
+  filter: drop-shadow(0 0 12px rgba(0, 247, 255, 0.5))
+          drop-shadow(0 0 24px rgba(0, 247, 255, 0.2));
+}
+
+.levelup-logo-root:hover .levelup-symbol-svg {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 16px rgba(0, 247, 255, 0.7))
+          drop-shadow(0 0 32px rgba(157, 78, 221, 0.4));
+}
+
+/* Rotating outer tech ring */
+.logo-tech-orbit {
+  transform-origin: 50% 50%;
+  animation: tech-orbit-spin 24s linear infinite;
+}
+
+@keyframes tech-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Wordmark layout */
+.levelup-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.wordmark-title-row {
+  display: flex;
+  align-items: baseline;
+  letter-spacing: 3px;
+  font-weight: 900;
+  font-size: calc(var(--logo-height, 48px) * 0.55);
+}
+
+.wordmark-level {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.wordmark-up {
+  color: #00f7ff;
+  text-shadow: 0 0 14px rgba(0, 247, 255, 0.6);
+  margin-left: 2px;
+}
+
+.wordmark-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--logo-height, 48px) * 0.2);
+  letter-spacing: 2px;
+  color: #64748b;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.wordmark-badge {
+  color: #94a3b8;
+}
+
+.wordmark-divider {
+  color: rgba(0, 247, 255, 0.4);
+}
+
+.wordmark-protocol {
+  color: #00f7ff;
+  opacity: 0.8;
+}
+
+/* ==========================================================
+   VARIANTS
+   ========================================================== */
+
+/* Compact variant (Navbar & Cards) */
+.levelup-logo-root.variant-compact {
+  gap: 8px;
+}
+
+.levelup-logo-root.variant-compact .wordmark-title-row {
+  font-size: calc(var(--logo-height, 36px) * 0.58);
+  letter-spacing: 2px;
+}
+
+/* Symbol Only */
+.levelup-logo-root.variant-symbol {
+  gap: 0;
+}
+
+/* Monochrome variant */
+.levelup-logo-root.variant-monochrome .levelup-symbol-svg {
+  filter: none !important;
+}
+
+.levelup-logo-root.variant-monochrome .wordmark-level,
+.levelup-logo-root.variant-monochrome .wordmark-up {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================
+   ANIMATED / CINEMATIC BOOT ASSEMBLY
+   ========================================================== */
+
+.levelup-logo-root.is-animated .logo-bracket-tl,
+.levelup-logo-root.is-animated .logo-bracket-br {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: trace-brackets 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-logo-root.is-animated .logo-path-l {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: assemble-path 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-logo-root.is-animated .logo-path-u {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: assemble-path 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-logo-root.is-animated .logo-chevron-apex {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 68px 30px;
+  animation: assemble-chevron 0.8s 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.levelup-logo-root.is-animated .wordmark-title-row {
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: assemble-text 0.8s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-logo-root.is-animated .wordmark-sub-row {
+  opacity: 0;
+  animation: assemble-text 0.6s 1.2s ease forwards;
+}
+
+@keyframes trace-brackets {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes assemble-path {
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes assemble-chevron {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes assemble-text {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-tech-orbit {
+    animation: none !important;
+  }
+  .levelup-logo-root.is-animated * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
