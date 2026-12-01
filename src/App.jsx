@@ -90,6 +90,8 @@ import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
 import ShadowArmy from "./pages/ShadowArmy";
 import EvidenceArchive from "./pages/EvidenceArchive";
+import AuthGate from "./components/AuthGate";
+import { supabase } from "./lib/supabaseClient";
 
 function App() {
   const [systemState, setSystemState] = useState(getSystemState());
@@ -139,6 +141,38 @@ function App() {
   });
 
   const [isBooting, setIsBooting] = useState(true);
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!mounted) return;
+        setSession(data?.session ?? null);
+        setAuthLoading(false);
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setAuthLoading(false);
+      });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!mounted) return;
+      setSession(nextSession ?? null);
+      setAuthLoading(false);
+      if (event === "PASSWORD_RECOVERY") {
+        setIsPasswordRecovery(true);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      listener?.subscription?.unsubscribe();
+    };
+  }, []);
 
   // ── Shared: run level milestone + shadow signal checks ───────────────────
   const runProgressionChecks = useCallback(() => {
@@ -399,6 +433,63 @@ function App() {
     setMomentumState(getMomentumState());
     setMissResult(null);
   };
+
+  if (authLoading) {
+    return (
+      <div className="auth-gate-container">
+        <div className="auth-gate-card" style={{ textAlign: "center" }}>
+          <div className="auth-tag">// VERIFYING SYSTEM ACCESS...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session || isPasswordRecovery) {
+    return (
+      <AuthGate
+        initialMode={isPasswordRecovery ? "UPDATE_PASSWORD" : "SIGN_IN"}
+        onPasswordUpdated={() => setIsPasswordRecovery(false)}
+      />
+    );
+  }
+
+  if (authLoading) {
+    return (
+      <div className="auth-gate-container">
+        <div className="auth-gate-card" style={{ textAlign: "center" }}>
+          <div className="auth-tag">// VERIFYING SYSTEM ACCESS...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session || isPasswordRecovery) {
+    return (
+      <AuthGate
+        initialMode={isPasswordRecovery ? "UPDATE_PASSWORD" : "SIGN_IN"}
+        onPasswordUpdated={() => setIsPasswordRecovery(false)}
+      />
+    );
+  }
+
+  if (authLoading) {
+    return (
+      <div className="auth-gate-container">
+        <div className="auth-gate-card" style={{ textAlign: "center" }}>
+          <div className="auth-tag">// VERIFYING SYSTEM ACCESS...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session || isPasswordRecovery) {
+    return (
+      <AuthGate
+        initialMode={isPasswordRecovery ? "UPDATE_PASSWORD" : "SIGN_IN"}
+        onPasswordUpdated={() => setIsPasswordRecovery(false)}
+      />
+    );
+  }
 
   return (
     <>

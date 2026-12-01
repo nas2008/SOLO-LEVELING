@@ -1,4 +1,5 @@
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { supabase } from "../lib/supabaseClient";
 import { useEffect, useState } from "react";
 import { getUnreadNotificationCount } from "../core/notificationCore";
 import LevelUpLogo from "./LevelUpLogo";
@@ -73,6 +74,26 @@ function SystemNav() {
           <span className="system-live-pill">
             <span className="live-dot" /> ONLINE
           </span>
+          <button
+            type="button"
+            onClick={() => supabase.auth.signOut()}
+            style={{
+              background: "transparent",
+              border: "1px solid rgba(255, 61, 103, 0.45)",
+              color: "#ff8fa3",
+              fontFamily: "var(--font-mono, monospace)",
+              fontSize: "9px",
+              fontWeight: 700,
+              letterSpacing: "1px",
+              padding: "4px 8px",
+              borderRadius: "4px",
+              cursor: "pointer",
+              minHeight: "28px",
+            }}
+            title="Sign out of LEVELUP"
+          >
+            LOGOUT
+          </button>
         </div>
 
         <div className="system-nav-scroller">
