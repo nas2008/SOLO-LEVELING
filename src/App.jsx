@@ -29,7 +29,7 @@ import {
 } from "./core/momentumCore";
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
 
@@ -75,6 +75,7 @@ import {
 import { pushNotification } from "./core/notificationCore";
 import { playSystemSound } from "./core/settingsCore";
 import { isQuestRewarded } from "./core/validationCore";
+import { fetchCloudProgress, restoreCloudSnapshotToLocalStorage } from "./core/cloudSyncCore";
 
 import Home from "./pages/Home";
 import DailyQuests from "./pages/DailyQuests";
@@ -144,9 +145,46 @@ function App() {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const restoringUidRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
+
+    async function handlePostLoginRestore(uid) {
+      if (!uid) return;
+      if (sessionStorage.getItem("LEVELUP_CLOUD_RESTORED_UID") === uid) return;
+      if (restoringUidRef.current === uid) return;
+
+      restoringUidRef.current = uid;
+      try {
+        const { data: cloudRow, error: fetchErr } = await fetchCloudProgress(uid);
+        if (!mounted) return;
+
+        if (fetchErr) {
+          setMessage(`CLOUD RESTORE FAILED: ${fetchErr.message.toUpperCase()}`);
+          return;
+        }
+
+        if (!cloudRow) {
+          sessionStorage.setItem("LEVELUP_CLOUD_RESTORED_UID", uid);
+          return;
+        }
+
+        const res = restoreCloudSnapshotToLocalStorage(cloudRow.progress);
+        if (res.success) {
+          sessionStorage.setItem("LEVELUP_CLOUD_RESTORED_UID", uid);
+          window.location.reload();
+          return;
+        }
+
+        setMessage(res.message || "CLOUD RESTORE FAILED: INVALID SNAPSHOT.");
+      } finally {
+        if (restoringUidRef.current === uid) {
+          restoringUidRef.current = null;
+        }
+      }
+    }
+
     supabase.auth
       .getSession()
       .then(({ data }) => {
@@ -161,6 +199,16 @@ function App() {
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!mounted) return;
+      if (event === "SIGNED_OUT") {
+        sessionStorage.removeItem("LEVELUP_CLOUD_RESTORED_UID");
+        restoringUidRef.current = null;
+      }
+      if (event === "SIGNED_IN" && nextSession?.user?.id) {
+        const uid = nextSession.user.id;
+        queueMicrotask(() => {
+          if (mounted) handlePostLoginRestore(uid);
+        });
+      }
       setSession(nextSession ?? null);
       setAuthLoading(false);
       if (event === "PASSWORD_RECOVERY") {

@@ -5,6 +5,12 @@ import {
   resetAllSettings,
   playSystemSound,
 } from "../core/settingsCore";
+import { supabase } from "../lib/supabaseClient";
+import {
+  fetchCloudProgress,
+  uploadInitialCloudProgress,
+  restoreFromCloud,
+} from "../core/cloudSyncCore";
 
 export default function Settings() {
   const [settings, setSettings] = useState(getSettings());
@@ -101,6 +107,67 @@ export default function Settings() {
   const [resetPassword, setResetPassword] = useState("");
   const [resetError, setResetError] = useState("");
   const RESET_AUTH_CODE = "1408";
+
+  const [cloudUser, setCloudUser] = useState(null);
+  const [cloudRow, setCloudRow] = useState(null);
+  const [cloudBusy, setCloudBusy] = useState(false);
+
+  async function refreshCloudStatus() {
+    setCloudBusy(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const user = sessionData?.session?.user || null;
+      setCloudUser(user);
+      if (user) {
+        const { data } = await fetchCloudProgress(user.id);
+        setCloudRow(data || null);
+      } else {
+        setCloudRow(null);
+      }
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    refreshCloudStatus();
+  }, []);
+
+  async function handleInitialCloudUpload() {
+    if (!cloudUser) return;
+    const confirmed = window.confirm(
+      "Make this device's existing LEVELUP progress your initial cloud backup? This will upload your local progress to Supabase."
+    );
+    if (!confirmed) return;
+    setCloudBusy(true);
+    const res = await uploadInitialCloudProgress(cloudUser.id);
+    setCloudBusy(false);
+    if (!res.success) {
+      setStatusMsg(res.message || "CLOUD UPLOAD FAILED.");
+      playSystemSound("error");
+      return;
+    }
+    playSystemSound("click");
+    setStatusMsg("INITIAL CLOUD BACKUP UPLOADED SUCCESSFULLY.");
+    refreshCloudStatus();
+  }
+
+  async function handleCloudRestore() {
+    if (!cloudUser) return;
+    const confirmed = window.confirm(
+      "Restore progress from your cloud backup? This will update this device's local progress and reload the app."
+    );
+    if (!confirmed) return;
+    setCloudBusy(true);
+    const res = await restoreFromCloud(cloudUser.id);
+    setCloudBusy(false);
+    if (!res.success) {
+      setStatusMsg(res.message || "CLOUD RESTORE FAILED.");
+      playSystemSound("error");
+      return;
+    }
+    window.location.reload();
+  }
 
   function handleClearAll() {
     setResetPassword("");
@@ -321,6 +388,74 @@ export default function Settings() {
 
         {/* DANGER ZONE */}
         <div style={{ padding: "25px" }}>
+          {/* CLOUD PROGRESS SYNC */}
+          <div style={{ border: "1px solid #0b7185", padding: "20px", background: "rgba(0, 217, 255, 0.04)", marginBottom: "20px" }}>
+            <div style={{ color: "#35dfff", fontSize: "12px", fontWeight: "bold", letterSpacing: "2px" }}>
+              CLOUD PROGRESS SYNC (SUPABASE)
+            </div>
+            <p style={{ color: "#8fbcc5", fontSize: "12px", margin: "10px 0", lineHeight: "1.6" }}>
+              Status: {cloudUser ? `CONNECTED (${cloudUser.email})` : "NOT SIGNED IN"}
+              <br />
+              Cloud Backup: {cloudRow ? `AVAILABLE (Updated ${new Date(cloudRow.updated_at).toLocaleString()})` : "NONE YET"}
+            </p>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              {cloudUser && !cloudRow && (
+                <button
+                  onClick={handleInitialCloudUpload}
+                  disabled={cloudBusy}
+                  style={{
+                    padding: "10px 16px",
+                    minHeight: "44px",
+                    background: "#00d9ff",
+                    border: "1px solid #00d9ff",
+                    color: "#02080e",
+                    fontFamily: "monospace",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                  }}
+                >
+                  UPLOAD DESKTOP PROGRESS TO CLOUD
+                </button>
+              )}
+              {cloudUser && cloudRow && (
+                <button
+                  onClick={handleCloudRestore}
+                  disabled={cloudBusy}
+                  style={{
+                    padding: "10px 16px",
+                    minHeight: "44px",
+                    background: "transparent",
+                    border: "1px solid #35dfff",
+                    color: "#35dfff",
+                    fontFamily: "monospace",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                  }}
+                >
+                  RESTORE FROM CLOUD
+                </button>
+              )}
+              <button
+                onClick={refreshCloudStatus}
+                disabled={cloudBusy}
+                style={{
+                  padding: "10px 16px",
+                  minHeight: "44px",
+                  background: "transparent",
+                  border: "1px solid #31515a",
+                  color: "#8fbcc5",
+                  fontFamily: "monospace",
+                  cursor: "pointer",
+                  fontSize: "11px",
+                }}
+              >
+                {cloudBusy ? "CHECKING..." : "REFRESH CLOUD STATUS"}
+              </button>
+            </div>
+          </div>
+
           <div style={{ border: "1px solid #ff3d67", padding: "20px", background: "rgba(255, 61, 103, 0.05)" }}>
             <div style={{ color: "#ff3d67", fontSize: "12px", fontWeight: "bold", letterSpacing: "2px" }}>
               DANGER ZONE: FACTORY DATA RESET
