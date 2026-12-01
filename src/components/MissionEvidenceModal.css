@@ -1,0 +1,128 @@
+.evidence-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  background: rgba(2, 8, 14, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: calc(16px + var(--safe-top, 0px)) 12px calc(16px + var(--safe-bottom, 0px));
+}
+
+.evidence-modal {
+  width: 100%;
+  max-width: 500px;
+  background: linear-gradient(145deg, #06131f, #02080e);
+  border: 1px solid #00d9ff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 0 28px rgba(0, 217, 255, 0.22);
+  color: #d8faff;
+  font-family: var(--font-body, sans-serif);
+}
+
+.evidence-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #00d9ff;
+}
+
+.evidence-title {
+  margin: 4px 0 12px;
+  font-family: var(--font-display, "Orbitron", sans-serif);
+  font-size: 16px;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.evidence-textarea {
+  width: 100%;
+  min-height: 86px;
+  padding: 10px;
+  background: #040d14;
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  border-radius: 6px;
+  color: #e2f6fd;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+}
+
+.evidence-file-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.evidence-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 217, 255, 0.45);
+  border-radius: 6px;
+  background: rgba(0, 217, 255, 0.08);
+  color: #00f0ff;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evidence-preview {
+  margin-top: 10px;
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #02070b;
+}
+
+.evidence-preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+}
+
+.evidence-error {
+  margin-top: 10px;
+  color: #ff3d67;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.evidence-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.evidence-btn-cancel,
+.evidence-btn-submit {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.evidence-btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  color: #8fbcc5;
+}
+
+.evidence-btn-submit {
+  background: #00d9ff;
+  border: 1px solid #00d9ff;
+  color: #02080e;
+}

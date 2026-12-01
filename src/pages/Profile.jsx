@@ -82,9 +82,12 @@ export default function Profile() {
           {!editing ? (
             <div style={{ border: "1px solid #0b7185", padding: "22px", background: "rgba(0,35,48,0.22)", display: "flex", gap: "20px", alignItems: "flex-start", flexWrap: "wrap" }}>
               <div
+                className="profile-hunter-avatar"
                 style={{
                   width: "90px",
                   height: "90px",
+                  minWidth: "90px",
+                  minHeight: "90px",
                   borderRadius: "8px",
                   border: "2px solid #00d9ff",
                   overflow: "hidden",

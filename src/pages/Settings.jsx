@@ -97,12 +97,31 @@ export default function Settings() {
     event.target.value = "";
   }
 
-  function handleClearAll() {
-    const confirmed = window.confirm(
-      "CONFIRM SYSTEM RESET: All LEVELUP player data, streaks, and achievements will be erased."
-    );
-    if (!confirmed) return;
+  const [resetStep, setResetStep] = useState(null); // null | "PASSWORD" | "CONFIRM"
+  const [resetPassword, setResetPassword] = useState("");
+  const [resetError, setResetError] = useState("");
+  const RESET_AUTH_CODE = "1408";
 
+  function handleClearAll() {
+    setResetPassword("");
+    setResetError("");
+    setResetStep("PASSWORD");
+  }
+
+  function handleResetPasswordSubmit(e) {
+    e.preventDefault();
+    if (resetPassword.trim() !== RESET_AUTH_CODE) {
+      setResetError("ACCESS DENIED. INVALID AUTHORIZATION CODE.");
+      playSystemSound("error");
+      return;
+    }
+    setResetError("");
+    setResetPassword("");
+    setResetStep("CONFIRM");
+    playSystemSound("click");
+  }
+
+  function executeSystemReset() {
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const key = localStorage.key(i);
       if (key && key.startsWith("LEVELUP_")) {
@@ -110,6 +129,12 @@ export default function Settings() {
       }
     }
     window.location.reload();
+  }
+
+  function cancelSystemReset() {
+    setResetStep(null);
+    setResetPassword("");
+    setResetError("");
   }
 
   const toggles = [
@@ -325,9 +350,160 @@ export default function Settings() {
         {/* FOOTER */}
         <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 22px", color: "#467783", fontSize: "10px", letterSpacing: "2px" }}>
           <span>LEVELUP SYSTEM</span>
-          <span>CONFIGURATION & LOCAL REGISTRY</span>
+          <span>CONFIGURATION &amp; LOCAL REGISTRY</span>
         </div>
       </section>
+
+      {/* 2-STEP PROTECTED SYSTEM RESET MODAL */}
+      {resetStep && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="System Reset Authorization"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 10050,
+            background: "rgba(2, 8, 14, 0.88)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: "420px",
+              background: "linear-gradient(145deg, #06131f, #02080e)",
+              border: "1px solid #00d9ff",
+              borderRadius: "10px",
+              padding: "24px 20px",
+              boxShadow: "0 0 30px rgba(0, 217, 255, 0.2)",
+              color: "#d8faff",
+              fontFamily: "var(--font-body, sans-serif)",
+            }}
+          >
+            <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", letterSpacing: "2px", color: "#00d9ff", marginBottom: "6px" }}>
+              // SYSTEM AUTHORIZATION
+            </div>
+            <h3 style={{ margin: "0 0 12px", fontFamily: "var(--font-display, Orbitron, sans-serif)", fontSize: "16px", letterSpacing: "2px", color: "#ffffff" }}>
+              {resetStep === "PASSWORD" ? "ENTER AUTHORIZATION CODE" : "FINAL RESET CONFIRMATION"}
+            </h3>
+
+            {resetStep === "PASSWORD" ? (
+              <form onSubmit={handleResetPasswordSubmit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "#8fbcc5", lineHeight: 1.5 }}>
+                  Authorization is required before resetting all LEVELUP system data.
+                </p>
+                <input
+                  type="password"
+                  value={resetPassword}
+                  onChange={(e) => setResetPassword(e.target.value)}
+                  placeholder="ENTER CODE"
+                  autoFocus
+                  style={{
+                    width: "100%",
+                    padding: "12px",
+                    minHeight: "44px",
+                    background: "#040d14",
+                    border: "1px solid rgba(0, 217, 255, 0.4)",
+                    borderRadius: "6px",
+                    color: "#00f0ff",
+                    fontFamily: "var(--font-mono, monospace)",
+                    fontSize: "14px",
+                    letterSpacing: "3px",
+                    outline: "none",
+                  }}
+                />
+                {resetError && (
+                  <div style={{ color: "#ff3d67", fontFamily: "var(--font-mono, monospace)", fontSize: "11px", letterSpacing: "1px" }}>
+                    ⚠ {resetError}
+                  </div>
+                )}
+                <div style={{ display: "flex", gap: "10px", marginTop: "6px" }}>
+                  <button
+                    type="button"
+                    onClick={cancelSystemReset}
+                    style={{
+                      flex: 1,
+                      minHeight: "44px",
+                      background: "transparent",
+                      border: "1px solid rgba(0, 217, 255, 0.35)",
+                      borderRadius: "6px",
+                      color: "#8fbcc5",
+                      fontFamily: "var(--font-mono, monospace)",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    CANCEL
+                  </button>
+                  <button
+                    type="submit"
+                    style={{
+                      flex: 1,
+                      minHeight: "44px",
+                      background: "#00d9ff",
+                      border: "1px solid #00d9ff",
+                      borderRadius: "6px",
+                      color: "#02080e",
+                      fontFamily: "var(--font-mono, monospace)",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    VERIFY
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "#ffb3c1", lineHeight: 1.5 }}>
+                  AUTHORIZATION ACCEPTED. Are you sure you want to permanently erase all LEVELUP player data, streaks, coins, and achievements?
+                </p>
+                <div style={{ display: "flex", gap: "10px" }}>
+                  <button
+                    type="button"
+                    onClick={cancelSystemReset}
+                    style={{
+                      flex: 1,
+                      minHeight: "44px",
+                      background: "transparent",
+                      border: "1px solid rgba(0, 217, 255, 0.35)",
+                      borderRadius: "6px",
+                      color: "#8fbcc5",
+                      fontFamily: "var(--font-mono, monospace)",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    CANCEL
+                  </button>
+                  <button
+                    type="button"
+                    onClick={executeSystemReset}
+                    style={{
+                      flex: 1,
+                      minHeight: "44px",
+                      background: "#ff3d67",
+                      border: "1px solid #ff3d67",
+                      borderRadius: "6px",
+                      color: "#ffffff",
+                      fontFamily: "var(--font-mono, monospace)",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    CONFIRM RESET
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

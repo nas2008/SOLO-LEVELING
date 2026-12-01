@@ -74,6 +74,7 @@ import {
 
 import { pushNotification } from "./core/notificationCore";
 import { playSystemSound } from "./core/settingsCore";
+import { isQuestRewarded } from "./core/validationCore";
 
 import Home from "./pages/Home";
 import DailyQuests from "./pages/DailyQuests";
@@ -88,6 +89,7 @@ import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
 import ShadowArmy from "./pages/ShadowArmy";
+import EvidenceArchive from "./pages/EvidenceArchive";
 
 function App() {
   const [systemState, setSystemState] = useState(getSystemState());
@@ -288,6 +290,12 @@ function App() {
   function handleQuestComplete(questId) {
     const quest = quests.find((item) => item.id === questId);
 
+    if (!isQuestRewarded(questId, "DAILY")) {
+      setMessage("MISSION VALIDATION REQUIRED BEFORE CLAIMING REWARDS.");
+      playSystemSound("error");
+      return;
+    }
+
     if (quest?.title === "DISCIPLINE" && !allDisciplineComplete) {
       setMessage("COMPLETE ALL DISCIPLINE TASKS FIRST.");
       playSystemSound("error");
@@ -476,6 +484,7 @@ function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/evidence" element={<EvidenceArchive />} />
         </Routes>
       </PageTransitionWrapper>
 

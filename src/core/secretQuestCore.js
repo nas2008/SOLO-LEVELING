@@ -11,7 +11,7 @@ import { checkAndNotifyAchievements } from "./achievementsCore";
 import { incrementDifficultQuestCount, getShadowById } from "./shadowCore";
 
 const STORAGE_KEY = "LEVELUP_SECRET_QUEST_STATE";
-const SECRET_PASSWORD = "SYSTEM";
+const SECRET_PASSWORD = "1408";
 
 // Volatile in-memory session unlock state (NEVER persisted to localStorage/sessionStorage)
 let inMemorySecretUnlocked = false;

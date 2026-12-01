@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import MomentumDashboard from "../components/MomentumDashboard";
+import MissionEvidenceModal from "../components/MissionEvidenceModal";
 
 function DailyQuests({
   quests = [],
@@ -21,6 +22,7 @@ function DailyQuests({
   momentumState = null,
 }) {
   const [message] = useState("");
+  const [evidenceQuest, setEvidenceQuest] = useState(null);
 
   const completedCount = quests.filter(
     (quest) => quest.completed
@@ -34,7 +36,10 @@ function DailyQuests({
       : 0;
 
   function completeQuest(questId) {
-    if (handleQuestComplete) {
+    const target = quests.find((q) => q.id === questId);
+    if (target) {
+      setEvidenceQuest(target);
+    } else if (handleQuestComplete) {
       handleQuestComplete(questId);
     }
   }
@@ -818,6 +823,19 @@ function DailyQuests({
 
       {message && (
         <div className="system-message">{message}</div>
+      )}
+
+      {evidenceQuest && (
+        <MissionEvidenceModal
+          quest={evidenceQuest}
+          category="DAILY"
+          onSubmit={() => {
+            const qId = evidenceQuest.id;
+            setEvidenceQuest(null);
+            if (handleQuestComplete) handleQuestComplete(qId);
+          }}
+          onCancel={() => setEvidenceQuest(null)}
+        />
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getUnreadNotificationCount } from "../core/notificationCore";
 import LevelUpLogo from "./LevelUpLogo";
@@ -7,6 +7,17 @@ import "./SystemNav.css";
 
 function SystemNav() {
   const [unreadCount, setUnreadCount] = useState(getUnreadNotificationCount());
+  const navigate = useNavigate();
+  const location = useLocation();
+  const showBackButton = location.pathname !== "/" && location.pathname !== "/status";
+
+  const handleBack = () => {
+    if (window.history.length > 1 && location.key !== "default") {
+      navigate(-1);
+    } else {
+      navigate("/status");
+    }
+  };
 
   useEffect(() => {
     const updateUnread = () => {
@@ -32,6 +43,7 @@ function SystemNav() {
     { path: "/job", label: "JOB", icon: "⚔" },
     { path: "/urgent", label: "URGENT", icon: "⚠" },
     { path: "/log", label: "QUEST LOG", icon: "≡" },
+    { path: "/evidence", label: "EVIDENCE", icon: "◫" },
     { path: "/store", label: "STORE", icon: "⌾" },
     { path: "/achievements", label: "MILESTONES", icon: "★" },
     { path: "/profile", label: "PROFILE", icon: "👤" },
@@ -85,6 +97,20 @@ function SystemNav() {
           </div>
         </div>
       </div>
+
+      {showBackButton && (
+        <div className="system-back-bar">
+          <button
+            type="button"
+            className="system-back-btn"
+            onClick={handleBack}
+            aria-label="Back to previous page"
+          >
+            <span className="system-back-arrow" aria-hidden="true">←</span>
+            <span>BACK TO PREVIOUS</span>
+          </button>
+        </div>
+      )}
     </nav>
   );
 }

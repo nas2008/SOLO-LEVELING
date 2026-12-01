@@ -12,6 +12,7 @@ export default function Notifications() {
   const [notifications, setNotifications] = useState(getNotifications());
   const [filter, setFilter] = useState("ALL");
   const [message, setMessage] = useState("");
+  const [selectedAlert, setSelectedAlert] = useState(null);
 
   const refreshList = () => {
     setNotifications(getNotifications());
@@ -29,9 +30,72 @@ export default function Notifications() {
     };
   }, []);
 
-  function handleRead(id) {
-    markNotificationRead(id);
-    refreshList();
+  function handleRead(item) {
+    if (!item.read) {
+      markNotificationRead(item.id);
+      refreshList();
+    }
+    setSelectedAlert({ ...item, read: true });
+  }
+
+  function getAlertExplanation(item) {
+    const titleUpper = (item.title || "").toUpperCase();
+    const msg = item.message || "";
+
+    if (titleUpper.includes("DAY COMPLETE")) {
+      return {
+        whatHappened: "You completed all of today's Daily Quests.",
+        meaning: "Your daily program for today is 100% finished.",
+        whyItMatters: "Completing all daily quests builds your consistency streak and charges your Daily Consistency Core.",
+        nextStep: "Rest up and return tomorrow to keep your streak alive.",
+      };
+    }
+    if (titleUpper.includes("MILESTONE")) {
+      return {
+        whatHappened: "You reached a new LEVELUP progression milestone.",
+        meaning: "Your consistent effort unlocked a major level or streak checkpoint.",
+        whyItMatters: "Milestones mark long-term growth and often grant bonus coins or recognition.",
+        nextStep: "Check the Milestones page to review your unlocked rewards.",
+      };
+    }
+    if (titleUpper.includes("SHADOW SIGNAL")) {
+      return {
+        whatHappened: "The system detected a new Future Shadow Signal.",
+        meaning: "Your current progress is bringing you closer to unlocking a Shadow Army ally.",
+        whyItMatters: "Shadows provide permanent passive boosts to your XP and coin rewards.",
+        nextStep: "Keep completing quests and check the Shadow Army page for unlock requirements.",
+      };
+    }
+    if (titleUpper.includes("RECOVERY")) {
+      return {
+        whatHappened: "A Momentum Recovery Chance was activated.",
+        meaning: "You used a saved recovery chance to soften the impact of a missed day.",
+        whyItMatters: "This helps protect your Consistency Core from dropping too far.",
+        nextStep: "Complete today's Daily Quests to rebuild your forward momentum.",
+      };
+    }
+    if (titleUpper.includes("CALENDAR SYNC")) {
+      return {
+        whatHappened: "The system synchronized with a new calendar day.",
+        meaning: "Your daily quests and discipline checklist have been refreshed for today.",
+        whyItMatters: "Each new day is a fresh opportunity to earn XP, coins, and extend your streak.",
+        nextStep: "Open Daily Quests to see today's tasks.",
+      };
+    }
+    if (item.type === "QUEST" || titleUpper.includes("QUEST")) {
+      return {
+        whatHappened: "A quest-related event was recorded by the system.",
+        meaning: msg || "Your quest status or reward was updated.",
+        whyItMatters: "Quests are the main way you earn XP, level up, and collect coins.",
+        nextStep: "Continue with your remaining active quests.",
+      };
+    }
+    return {
+      whatHappened: `The system logged a ${item.type || "SYSTEM"} transmission.`,
+      meaning: msg || "This is an informational update from the LEVELUP core.",
+      whyItMatters: "It keeps you informed about your current system status and recent activity.",
+      nextStep: "No immediate action is required unless noted in the message.",
+    };
   }
 
   function handleReadAll() {
@@ -269,22 +333,21 @@ export default function Notifications() {
                 </div>
 
                 <div style={{ display: "flex", gap: "6px" }}>
-                  {!item.read && (
-                    <button
-                      onClick={() => handleRead(item.id)}
-                      style={{
-                        padding: "6px 10px",
-                        background: "#06232d",
-                        border: "1px solid #35dfff",
-                        color: "#35dfff",
-                        cursor: "pointer",
-                        fontSize: "9px",
-                        fontFamily: "monospace",
-                      }}
-                    >
-                      READ
-                    </button>
-                  )}
+                  <button
+                    onClick={() => handleRead(item)}
+                    style={{
+                      padding: "8px 12px",
+                      minHeight: "36px",
+                      background: !item.read ? "#06232d" : "transparent",
+                      border: "1px solid #35dfff",
+                      color: "#35dfff",
+                      cursor: "pointer",
+                      fontSize: "10px",
+                      fontFamily: "monospace",
+                    }}
+                  >
+                    READ
+                  </button>
                   <button
                     onClick={() => handleDelete(item.id)}
                     style={{
@@ -311,6 +374,106 @@ export default function Notifications() {
           <span>COMMUNICATION TELEMETRY HUB</span>
         </div>
       </section>
+
+      {/* DETAILED ALERT EXPLANATION MODAL */}
+      {selectedAlert && (() => {
+        const detail = getAlertExplanation(selectedAlert);
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedAlert.title}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 10020,
+              background: "rgba(2, 8, 14, 0.88)",
+              backdropFilter: "blur(6px)",
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "center",
+              overflowY: "auto",
+              padding: "calc(14px + var(--safe-top, 0px)) 12px calc(16px + var(--safe-bottom, 0px))",
+            }}
+          >
+            <div
+              style={{
+                width: "100%",
+                maxWidth: "520px",
+                background: "linear-gradient(145deg, #06131f, #02080e)",
+                border: "1px solid #35dfff",
+                borderRadius: "10px",
+                padding: "16px",
+                boxShadow: "0 0 28px rgba(0, 217, 255, 0.22)",
+                color: "#d8faff",
+                fontFamily: "var(--font-body, sans-serif)",
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
+                <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", letterSpacing: "2px", color: "#35dfff" }}>
+                  [{selectedAlert.type || "SYSTEM"}] // ALERT DETAIL
+                </span>
+                <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", padding: "2px 8px", borderRadius: "9999px", border: "1px solid #62ffb2", color: "#62ffb2" }}>
+                  {selectedAlert.read ? "READ" : "UNREAD"}
+                </span>
+              </div>
+
+              <h3 style={{ margin: "0 0 10px", fontFamily: "var(--font-display, Orbitron, sans-serif)", fontSize: "16px", color: "#ffffff", letterSpacing: "1.5px" }}>
+                {selectedAlert.title}
+              </h3>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "13px", lineHeight: 1.45 }}>
+                <div style={{ padding: "8px 10px", background: "rgba(0, 217, 255, 0.04)", border: "1px solid rgba(0, 217, 255, 0.16)", borderRadius: "6px" }}>
+                  <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", color: "#35dfff", marginBottom: "2px" }}>WHAT HAPPENED?</div>
+                  <div>{detail.whatHappened}</div>
+                </div>
+
+                <div style={{ padding: "8px 10px", background: "rgba(0, 217, 255, 0.04)", border: "1px solid rgba(0, 217, 255, 0.16)", borderRadius: "6px" }}>
+                  <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", color: "#35dfff", marginBottom: "2px" }}>WHAT DOES IT MEAN?</div>
+                  <div>{detail.meaning}</div>
+                </div>
+
+                <div style={{ padding: "8px 10px", background: "rgba(0, 217, 255, 0.04)", border: "1px solid rgba(0, 217, 255, 0.16)", borderRadius: "6px" }}>
+                  <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", color: "#35dfff", marginBottom: "2px" }}>WHY DOES IT MATTER?</div>
+                  <div>{detail.whyItMatters}</div>
+                </div>
+
+                <div style={{ padding: "8px 10px", background: "rgba(0, 217, 255, 0.04)", border: "1px solid rgba(0, 217, 255, 0.16)", borderRadius: "6px" }}>
+                  <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", color: "#35dfff", marginBottom: "2px" }}>WHAT SHOULD I DO NEXT?</div>
+                  <div>{detail.nextStep}</div>
+                </div>
+
+                <div style={{ padding: "8px 10px", background: "rgba(0, 217, 255, 0.02)", border: "1px solid rgba(0, 217, 255, 0.12)", borderRadius: "6px", fontSize: "12px", color: "#8fbcc5" }}>
+                  <div style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "10px", color: "#6b9ca8", marginBottom: "2px" }}>RELATED INFORMATION</div>
+                  <div>Message: {selectedAlert.message || "No additional details recorded."}</div>
+                  <div>Recorded: {selectedAlert.time ? new Date(selectedAlert.time).toLocaleString() : "Unknown"}</div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedAlert(null)}
+                style={{
+                  marginTop: "12px",
+                  width: "100%",
+                  minHeight: "44px",
+                  background: "rgba(0, 217, 255, 0.12)",
+                  border: "1px solid #35dfff",
+                  borderRadius: "6px",
+                  color: "#35dfff",
+                  fontFamily: "var(--font-display, Orbitron, sans-serif)",
+                  fontSize: "12px",
+                  fontWeight: "bold",
+                  letterSpacing: "1.5px",
+                  cursor: "pointer",
+                }}
+              >
+                ← BACK TO ALERTS
+              </button>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
